@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database animate-pulse"></i>
+                </div>
+                <div>
+                    <h1>BigQuery Updates</h1>
+                    <p class="subtitle">Real-time Release Notes & Sharing Console</p>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="refresh-btn" class="btn btn-primary" title="Refresh Release Notes">
+                    <span class="btn-text">Refresh Feed</span>
+                    <i class="fa-solid fa-arrows-rotate btn-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats / Header Info Bar -->
+        <div class="info-bar glass-card">
+            <div class="info-item">
+                <span class="info-label">Feed Source:</span>
+                <a href="https://docs.cloud.google.com/feeds/bigquery-release-notes.xml" target="_blank" class="info-value link-accent">
+                    Google Cloud XML <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Last Checked:</span>
+                <span id="last-updated-time" class="info-value">Never</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Selected Updates:</span>
+                <span id="selection-count" class="info-value highlight">0 selected</span>
+            </div>
+            <div class="info-item-action">
+                <button id="bulk-tweet-btn" class="btn btn-tweet disabled" disabled>
+                    <i class="fa-brands fa-x-twitter"></i> Tweet Selected
+                </button>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="toast" class="toast hidden">
+            <span id="toast-message"></span>
+        </div>
+
+        <!-- Main Feed Content Area -->
+        <main class="feed-layout">
+            <div id="loading-container" class="loading-container hidden">
+                <div class="spinner-ring">
+                    <div></div><div></div><div></div><div></div>
+                </div>
+                <p>Syncing latest release notes from Google Cloud...</p>
+            </div>
+
+            <div id="error-container" class="error-container glass-card hidden">
+                <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+                <h3>Failed to Load Feed</h3>
+                <p id="error-message">Unknown error occurred.</p>
+                <button id="retry-btn" class="btn btn-secondary">Retry Sync</button>
+            </div>
+
+            <div id="feed-container" class="feed-container">
+                <!-- Dynamically generated feed will be injected here -->
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 BigQuery Release Notes Console. Designed for Cloud Developers.</p>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
